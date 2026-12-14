@@ -1,0 +1,54 @@
+% ============================================================
+% 卒論概要の LaTeX プリアンブル（styles/gaiyo.yml から読み込む）
+% ============================================================
+\usepackage{luatexja-fontspec}
+
+% ---- フォント：UD デジタル教科書体 NP（Windows 10/11 に標準で入っている） ----
+% UDDigiKyokashoN-R.ttc / N-B.ttc の中に N・NP・NK の 3 書体が入っている（FontIndex は 0 から数えて N=0、NP=1、NK=2）。
+% 名前での検索は環境で表記が揺れるため、ファイル名と番号で直接指定する。
+% 欧文には Ligatures=TeX を付けて「--」を範囲のダッシュ（–）にする。
+% 見つからなければ、クラスの既定のフォント（原ノ味）で組版する。
+\IfFontExistsTF{UDDigiKyokashoN-R.ttc}{%
+  \setmainfont{UDDigiKyokashoN-R.ttc}[Ligatures=TeX, FontIndex=1, BoldFont=UDDigiKyokashoN-B.ttc, BoldFeatures={FontIndex=1}]%
+  \setsansfont{UDDigiKyokashoN-R.ttc}[Ligatures=TeX, FontIndex=1, BoldFont=UDDigiKyokashoN-B.ttc, BoldFeatures={FontIndex=1}]%
+  \setmainjfont{UDDigiKyokashoN-R.ttc}[FontIndex=1, BoldFont=UDDigiKyokashoN-B.ttc, BoldFeatures={FontIndex=1}]%
+  \setsansjfont{UDDigiKyokashoN-R.ttc}[FontIndex=1, BoldFont=UDDigiKyokashoN-B.ttc, BoldFeatures={FontIndex=1}]%
+  \typeout{[gaiyo] font: UD Digi Kyokasho NP (UDDigiKyokashoN-R/B.ttc, FontIndex=1)}%
+}{%
+  \typeout{[gaiyo] UD Digi Kyokasho が見つからないため、既定のフォントで組版します}%
+}
+
+% ---- 段組・行送り ----
+\setlength{\columnsep}{7.5mm}
+\setlength{\parindent}{1\zw}  % LuaTeX-ja では「zw」は単位ではなく \zw という命令
+\setlength{\parskip}{0pt}
+\usepackage{indentfirst}  % 見出し直後の段落も 1 字下げる（概要の書式に合わせる）
+% 行送り：本文 10pt に対して 14.2pt
+\makeatletter
+\let\gaiyo@normalsize\normalsize
+\renewcommand{\normalsize}{\gaiyo@normalsize\fontsize{10pt}{14.2pt}\selectfont}
+\makeatother
+\AtBeginDocument{\normalsize}
+\pagestyle{empty}
+
+% ---- 見出し：11pt 太字、「1. 序論」の形（番号は本文側で書く） ----
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {0.7\baselineskip}{0.25\baselineskip}%
+  {\normalfont\fontsize{11pt}{15pt}\selectfont\bfseries}}
+\makeatother
+
+% ---- 図の見出し：「図 1　…」、太字、小さめ ----
+\usepackage{caption}
+\captionsetup{font={small,bf}, labelsep=space, skip=3pt}
+\setlength{\intextsep}{4pt plus 2pt}
+\renewcommand{\figurename}{図}
+
+% ---- 参考文献：小さめの文字、左寄せ ----
+\usepackage{etoolbox}
+\AtBeginEnvironment{CSLReferences}{\footnotesize\setlength{\baselineskip}{11pt}}
+\AtBeginDocument{%
+  \ifdefined\CSLRightInline
+    \setlength{\csllabelwidth}{2.2em}%
+    \renewcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut\raggedright #1\strut}}%
+  \fi}

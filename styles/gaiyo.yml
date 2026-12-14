@@ -1,0 +1,29 @@
+# ============================================================
+# 卒論概要の共通設定
+#   A4・1 ページ、余白 23mm、題目の下から 2 段組（段間 7.5mm）
+#   題目 15pt 中央／学生ID・氏名・指導教員 12pt 右寄せ／見出し 11pt／本文 10pt
+#   フォント：UD デジタル教科書体（NP-R・NP-B）。無い環境では原ノ味フォントで代用
+#   ★ 自分の大学・研究室の指定に合わせて、数字やフォントを書き換える
+# 使い方：文書の YAML に
+#   format: pdf
+#   metadata-files: [../../styles/gaiyo.yml]
+# ============================================================
+lang: en-US
+crossref:
+  fig-prefix: "図"
+  tbl-prefix: "表"
+  eq-prefix: "式"
+  fig-title: "図"
+  tbl-title: "表"
+bibliography: ../../references.bib
+csl: ../../styles/sist02-lab-gaiyo.csl
+format:
+  pdf:
+    pdf-engine: lualatex
+    documentclass: ltjsarticle
+    classoption: [a4paper, 10pt, jafontscale=1]
+    geometry: [top=23mm, bottom=23mm, left=23mm, right=23mm]
+    number-sections: false
+    fig-pos: "H"
+    colorlinks: false
+    include-in-header: ../../styles/gaiyo-header.tex

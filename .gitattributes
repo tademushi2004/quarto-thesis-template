@@ -1,0 +1,10 @@
+# テキストは自動判定し、リポジトリ内では LF で保存する
+* text=auto
+
+# バイナリ（改行変換・差分表示をしない）
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.db  binary

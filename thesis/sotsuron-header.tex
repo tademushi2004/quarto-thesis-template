@@ -1,0 +1,35 @@
+%% ============================================================
+%% 卒業論文のプリアンブル（sotsuron.qmd から読み込む）
+%%   ★ の行は自分の情報に書き換える
+%% ============================================================
+\usepackage{thesis-style}
+
+%% 見出しの語を日本語に戻す
+%%   参考文献の巻・号を英語表記にするため YAML で lang: en-US にしており、
+%%   babel（英語）が「Chapter 1」「Contents」などに置き換えてしまうので、
+%%   英語の見出し語が設定される時点で日本語に上書きする
+\makeatletter
+\def\thesis@jacaptions{%
+  \def\prechaptername{第}\def\postchaptername{章}%
+  \def\chaptername{章}%
+  \def\appendixname{付録}%
+  \def\contentsname{目次}%
+  \def\figurename{図}\def\tablename{表}%
+  \def\listfigurename{図目次}\def\listtablename{表目次}%
+  \def\bibname{参考文献}\def\refname{参考文献}%
+}
+\addto\captionsenglish{\thesis@jacaptions}
+\AtBeginDocument{\thesis@jacaptions}
+\makeatother
+
+%% Quarto が自動で出す題目ページを止める（表紙は before-body.tex の \makecover で作る）
+\AtBeginDocument{\let\maketitle\relax}
+
+%% 表紙の情報（題目は sotsuron.qmd の title、氏名は author、提出日は date に書く）
+\thesisyear{2026}                                 % ★ 卒業年度
+\affiliation{〇〇大学\quad 〇〇学部\quad 〇〇学科}  % ★ 所属
+\studentid{0000000000}                            % ★ 学生ID
+\advisor{〇〇 〇〇 教授}                          % ★ 指導教員
+
+%% 要旨（本文は summary.tex）
+\abstracttext{\input{summary.tex}}

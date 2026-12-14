@@ -1,0 +1,9 @@
+%% 前付（表紙・要旨・目次）
+\makecover
+\pagenumbering{roman}
+\abstractpage
+%% Quarto が英語の見出し語（Table of contents など）を設定するため、ここで日本語に戻す
+\renewcommand{\contentsname}{目次}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}

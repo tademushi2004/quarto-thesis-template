@@ -1,0 +1,26 @@
+# ============================================================
+# スライド用の共通設定（revealjs）
+# 使い方：文書の YAML に
+#   format: revealjs
+#   metadata-files: [../../styles/slides.yml]
+# と書く。
+# ============================================================
+# 参考文献は SIST 02（引用順の番号 [1]、末尾に DOI）：styles/sist02-lab.csl
+lang: en-US
+crossref:
+  fig-prefix: "図"
+  tbl-prefix: "表"
+  eq-prefix: "式"
+  fig-title: "図"
+  tbl-title: "表"
+bibliography: ../../references.bib
+csl: ../../styles/sist02-lab.csl
+# 日本語フォントはリポジトリ同梱の Noto Sans JP（どの PC で開いても同じ書体にする）
+include-in-header:
+  text: '<link rel="stylesheet" href="../../styles/fonts/noto-sans-jp.css">'
+format:
+  revealjs:
+    theme: [default, ../../styles/slides.scss]
+    transition: none
+    center: false
+    slide-number: true

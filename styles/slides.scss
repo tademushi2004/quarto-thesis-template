@@ -1,0 +1,203 @@
+/*-- scss:defaults --*/
+// ============================================================
+// スライドの共通テーマ
+// 使えるクラス：
+//   ## 見出し {.center .category-slide}  … 章の扉スライド
+//   ::: {.red-line} :::                  … 扉スライドの赤線
+//   ::: {.category-sub} :::              … 扉スライドの副題
+//   ::: {.toc} :::                       … 右下の目次ボックス
+//   ::: {.top-tag} :::                   … 右上の章タグ
+//   ::: {.image-box} :::                 … 本文・図のエリア
+//   ::: {.one-message} :::               … 下部のワンメッセージ
+// ============================================================
+$accent-red: #d32f2f;
+// フォント：styles/fonts/noto-sans-jp.css で読み込む同梱フォント（HTML と PDF で同じ書体にする）
+$font-family-sans-serif: "Noto Sans JP Slides", "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
+$presentation-heading-font: "Noto Sans JP Slides", "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
+
+/*-- scss:rules --*/
+/* ==========================================
+   1. 全体共通の設定
+   ========================================== */
+.reveal h2 {
+  font-size: 56px !important;
+  font-weight: 900 !important;
+  margin-top: 40px !important; 
+  margin-left: 0 !important;
+  text-align: center !important; 
+  padding: 0 20px !important; 
+}
+
+/* ==========================================
+   2. 大カテゴリー（.category-slide）専用の設定
+   ========================================== */
+section.category-slide {
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-right: 320px !important; 
+  box-sizing: border-box;
+}
+
+section.category-slide h2 {
+  text-align: center !important;
+  font-size: 80px !important;
+  margin: 0 !important;
+  letter-spacing: 4px;
+  width: 100%;
+}
+
+section.category-slide .red-line {
+  border-bottom: 5px solid $accent-red;
+  width: 100%; 
+  margin: 20px 0 !important; 
+}
+
+section.category-slide .category-sub {
+  font-size: 30px;
+  text-align: center;
+  font-weight: bold;
+  width: 100%;
+  margin: 0 !important;
+}
+
+/* ==========================================
+   3. 各種UIパーツ（絶対配置）
+   ========================================== */
+/* --- 右下の目次ボックス --- */
+.toc {
+  position: absolute;
+  bottom: 25px;
+  right: 25px;
+  border: 1px solid #aaa;
+  padding: 18px 30px;
+  background: #fff;
+  z-index: 10;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+}
+.toc ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  font-size: 22px;
+  color: #777;
+  line-height: 1.6;
+}
+.toc strong {
+  color: #111;
+  position: relative;
+}
+.toc strong::before {
+  content: "▶";
+  position: absolute;
+  left: -25px;
+  color: $accent-red;
+}
+
+/* --- 右上のカテゴリータグ --- */
+.top-tag {
+  position: absolute;
+  top: 10px;
+  right: 25px;
+  font-size: 22px;
+  color: #777;
+  font-weight: bold;
+}
+
+/* --- 下部のワンメッセージ --- */
+.one-message {
+  position: absolute;
+  bottom: 35px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 34px;
+  font-weight: bold;
+  color: #111;
+}
+
+/* ==========================================
+   4. コンテンツ・画像エリアの制御
+   ========================================== */
+.image-box {
+  height: 380px !important; 
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center !important;
+  align-items: center !important;
+  margin-top: 20px !important;
+  font-size: 26px;
+  line-height: 1.8;
+}
+
+.image-box ul {
+  max-width: 85%;
+  text-align: left;
+}
+
+.image-box img {
+  max-height: 360px !important;
+  object-fit: contain !important;
+}
+
+/* ==========================================
+   5. 表・注記・参考文献
+   ========================================== */
+.image-box table {
+  font-size: 22px;
+  line-height: 1.35;
+  margin: 0 auto;
+}
+.image-box table th,
+.image-box table td {
+  padding: 4px 14px !important;
+}
+.image-box .columns {
+  width: 100%;
+}
+/* 図・表の下に添える小さな注記 */
+.note {
+  font-size: 18px;
+  color: #666;
+  line-height: 1.4;
+}
+/* 強調（本文中の結論語） */
+.hl {
+  color: $accent-red;
+  font-weight: bold;
+}
+/* 参考文献スライド */
+.reveal #refs,
+.reveal .references {
+  font-size: 17px;
+  line-height: 1.45;
+}
+.reveal .csl-entry {
+  margin-bottom: 6px;
+}
+/* タイトルスライド：長い題目が 2 行に収まるように */
+#title-slide .title {
+  font-size: 1.55em;
+  line-height: 1.25;
+}
+#title-slide .subtitle {
+  font-size: 1.05em;
+  margin-top: 0.4em;
+}
+/* 図の横に置く箇条書き（本文より小さめ） */
+.image-box .small {
+  font-size: 22px;
+  line-height: 1.55;
+}
+.image-box .small ul {
+  max-width: 100%;
+}
+/* PDF 書き出し（?print-pdf）で章の扉スライドが下にずれ、目次ボックスが切れるのを防ぐ */
+.print-pdf .reveal .slides .pdf-page section.category-slide {
+  top: 0 !important;
+  height: 700px !important;
+  display: flex !important;
+}

@@ -1,0 +1,24 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# ---- Quarto の出力物（.qmd から作り直せる。提出した時点は git tag で残す） ----
+.quarto/
+*_files/
+*_cache/
+*.html
+*.pdf
+*.tex
+!styles/*.tex
+!thesis/sotsuron-header.tex
+!thesis/before-body.tex
+!thesis/summary.tex
+*.log
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+desktop.ini

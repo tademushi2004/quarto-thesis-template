@@ -1,0 +1,55 @@
+%% ============================================================
+%% thesis-style.sty — 卒業論文の表紙・要旨・謝辞を作る簡単なスタイル（サンプル）
+%%   ★ 大学・研究室のスタイルファイルやテンプレートがある場合は、そちらを使う
+%%      （sotsuron-header.tex の \usepackage{thesis-style} を差し替える）
+%% ============================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{thesis-style}
+
+%% 余白と行間
+\RequirePackage[top=25mm, bottom=25mm, left=30mm, right=30mm]{geometry}
+\RequirePackage{setspace}
+\setstretch{1.2}
+
+%% 表紙に載せる情報（sotsuron-header.tex で指定する）
+\newcommand{\thesisyear}[1]{\def\ts@year{#1}}
+\newcommand{\affiliation}[1]{\def\ts@affiliation{#1}}
+\newcommand{\studentid}[1]{\def\ts@studentid{#1}}
+\newcommand{\advisor}[1]{\def\ts@advisor{#1}}
+\newcommand{\abstracttext}[1]{\def\ts@abstract{#1}}
+\thesisyear{}\affiliation{}\studentid{}\advisor{}\abstracttext{}
+
+%% 表紙
+\newcommand{\makecover}{%
+  \begin{titlepage}
+    \centering
+    \vspace*{2\baselineskip}
+    {\Large \ts@year 年度\quad 卒業論文\par}
+    \vfill
+    {\LARGE\bfseries \@title\par}
+    \vfill
+    {\Large \ts@affiliation\par}
+    \vspace{2\baselineskip}
+    {\Large \ts@studentid\quad \@author\par}
+    \vspace{2\baselineskip}
+    {\Large 指導教員\quad \ts@advisor\par}
+    \vfill
+    {\Large \@date\par}
+    \vspace*{2\baselineskip}
+  \end{titlepage}%
+}
+
+%% 要旨のページ
+\newcommand{\abstractpage}{%
+  \chapter*{要旨}
+  \addcontentsline{toc}{chapter}{要旨}
+  \ts@abstract
+  \clearpage
+}
+
+%% 謝辞の見出し
+\newcommand{\acknowledgements}{%
+  \chapter*{謝辞}
+  \addcontentsline{toc}{chapter}{謝辞}
+}
+\endinput

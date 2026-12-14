@@ -1,0 +1,63 @@
+---
+# ============================================================
+# 卒業論文 本体（サンプル：内容はすべて架空です）
+#   - 組版：LuaLaTeX + ltjsreport（11pt, titlepage）+ thesis-style.sty
+#   - 表紙・要旨の情報は sotsuron-header.tex、要旨の本文は summary.tex
+#   - 各章は chapters/*.md に書き、下で {{< include >}} する
+#   - 図のパスは、この thesis/ フォルダから見た相対パス
+#   - 出力：quarto render thesis/sotsuron.qmd → thesis/sotsuron.pdf
+# ============================================================
+title: "迷路探索アルゴリズムの比較：歩数と成功率の関係"   # ★ 題目
+author: "山田 太郎"                                         # ★ 氏名
+date: 2026-12-18                                            # ★ 提出日
+date-format: "YYYY[年]M[月]D[日]"
+lang: en-US          # 英語文献の巻・号を英語表記にするため（日本語組版は ltjsreport が担う）
+bibliography: ../references.bib
+csl: ../styles/sist02-lab.csl
+link-citations: true
+crossref:
+  fig-prefix: "図"
+  tbl-prefix: "表"
+  eq-prefix: "式"
+  sec-prefix: "節"
+  fig-title: "図"
+  tbl-title: "表"
+format:
+  pdf:
+    pdf-engine: lualatex
+    documentclass: ltjsreport
+    classoption: [11pt, titlepage]
+    papersize: a4
+    top-level-division: chapter
+    number-sections: true
+    toc: false                     # 目次は before-body.tex で出す（要旨の後に置くため）
+    fig-pos: "H"
+    colorlinks: false
+    include-in-header: sotsuron-header.tex
+    include-before-body: before-body.tex
+    keep-tex: true
+---
+
+{{< include chapters/01_introduction.md >}}
+
+{{< include chapters/02_related_work.md >}}
+
+{{< include chapters/03_methods.md >}}
+
+{{< include chapters/04_results.md >}}
+
+{{< include chapters/05_conclusion.md >}}
+
+```{=latex}
+\acknowledgements
+```
+
+{{< include chapters/acknowledgements.md >}}
+
+```{=latex}
+\chapter*{参考文献}
+\addcontentsline{toc}{chapter}{参考文献}
+```
+
+::: {#refs}
+:::

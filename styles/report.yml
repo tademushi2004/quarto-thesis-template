@@ -1,0 +1,32 @@
+# ============================================================
+# 進捗報告書の共通設定（PDF: LuaLaTeX + ltjsarticle）
+# 使い方：文書の YAML に
+#   format: pdf
+#   metadata-files: [../../styles/report.yml]
+# と書く。パスは「文書ファイルの場所」から見た相対パス。
+# （submissions/日付_種類/ に置いた文書を前提にしている）
+# ============================================================
+# 参考文献は SIST 02（引用順の番号 [1]、末尾に DOI）：styles/sist02-lab.csl
+# 英語文献の巻・号などを英語表記にするため、lang は en-US にする。
+# 日本語の組版は ltjsarticle が担うので影響はない。図表の見出しは下で日本語にする。
+lang: en-US
+crossref:
+  fig-prefix: "図"
+  tbl-prefix: "表"
+  eq-prefix: "式"
+  fig-title: "図"
+  tbl-title: "表"
+bibliography: ../../references.bib
+csl: ../../styles/sist02-lab.csl
+link-citations: true
+format:
+  pdf:
+    pdf-engine: lualatex
+    documentclass: ltjsarticle
+    papersize: a4
+    toc: true
+    toc-title: "目次"
+    number-sections: false
+    fig-pos: "H"
+    colorlinks: true
+    include-in-header: ../../styles/report-header.tex

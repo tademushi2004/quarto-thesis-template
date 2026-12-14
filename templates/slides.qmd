@@ -1,0 +1,45 @@
+---
+title: "（タイトル）"
+subtitle: "（サブタイトル）"
+author: "〇〇大学 〇〇学部 山田 太郎"   # ★ 自分の所属と名前に書き換える
+date: "{{DATE}}"
+format: revealjs
+metadata-files: [../../styles/slides.yml]
+---
+
+## 1. （章の名前） {.center .category-slide}
+
+::: {.red-line}
+:::
+::: {.category-sub}
+（この章で伝えること）
+:::
+
+::: {.toc}
+- **【1. （章の名前）】**
+- 2. （章の名前）
+- 3. （章の名前）
+:::
+
+---
+
+## （スライドの見出し）
+
+::: {.top-tag}
+1. （章の名前）
+:::
+
+::: {.image-box}
+- 箇条書き、または図：`![](images/図.png)`
+:::
+
+::: {.one-message}
+（このスライドで伝えたい一文）
+:::
+
+---
+
+## 参考文献
+
+::: {#refs}
+:::
