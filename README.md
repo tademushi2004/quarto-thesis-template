@@ -9,7 +9,8 @@
 
 - [Quarto](https://quarto.org/)（PDF を作るには `quarto install tinytex` で LaTeX も入れる）
 - Git
-- Python 3（図を作るスクリプトを動かす場合。`pip install matplotlib`）
+- Python 3（スライドを PDF にするスクリプトと、図を作るスクリプトで使う。`pip install playwright matplotlib`）
+- Edge または Chrome（スライドを PDF にするときに、スクリプトが画面を出さずに使う）
 - VS Code（中身を見る・書くため。Quarto 拡張機能があると便利）
 
 ## フォルダ構成
@@ -20,12 +21,13 @@
 ├─ styles/                # 見た目の設定（報告書・スライド・概要）と文献の書式（CSL）
 ├─ templates/             # 新しい提出物のひな形
 ├─ tools/
-│   └─ new_submission.ps1 # ひな形から提出物を作るスクリプト（Windows の PowerShell 用）
+│   ├─ new_submission.ps1 # ひな形から提出物を作るスクリプト（Windows の PowerShell 用）
+│   └─ slides_to_pdf.py   # スライドを PDF にするスクリプト
 ├─ data/                  # 実験データ（サンプルは架空のデータ）
 ├─ submissions/           # 提出物（日付_種類のフォルダ）
 │   ├─ 2026-10-23_gaiyo/  # 卒論概要（A4・1 ページ・2 段組）
 │   ├─ 2026-11-12_report/ # 進捗報告書（PDF）
-│   └─ 2026-11-19_slides/ # 進捗発表スライド（reveal.js の HTML）
+│   └─ 2026-11-19_slides/ # 進捗発表スライド（reveal.js で作り、PDF にする）
 └─ thesis/                # 卒業論文（章ごとに chapters/ に分ける）
 ```
 
@@ -46,14 +48,26 @@ powershell -ExecutionPolicy Bypass -File .\tools\new_submission.ps1 -Type report
 
 `submissions/2026-11-26_report/yourname_20261126_Report.qmd` ができるので、中身を書きます。
 
-### 3. PDF やスライドを出す
+### 3. PDF を出す
+
+報告書・概要・卒論は、`quarto render` で PDF になります。
 
 ```text
 quarto render submissions/2026-11-26_report/yourname_20261126_Report.qmd
 quarto render thesis/sotsuron.qmd
 ```
 
-`quarto render` だけを実行すると、`submissions/` と `thesis/` の全文書を作り直します。
+スライドは、専用のスクリプトで PDF にします。
+
+```text
+python tools/slides_to_pdf.py submissions/2026-11-19_slides/yourname_20261119_Presentation.qmd
+```
+
+- 途中で作った HTML は消えます。ブラウザで発表したいときは、最後に `--keep-html` を付けると HTML も残ります。
+- 画像を読み込めなかったときや、内容が紙面からはみ出したときは、注意が表示されます。
+- 数式の表示には、インターネット接続が必要です。
+
+`quarto render` だけを実行すると、`submissions/` と `thesis/` の全文書を作り直します（スライドは HTML になります）。
 
 ### 4. 図を作る
 
